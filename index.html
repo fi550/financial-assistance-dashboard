@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Assistance | Demo Dashboard</title>
+<style>
+:root{--navy:#202e88;--navy2:#283b9a;--green:#55a965;--orange:#f2a000;--ink:#252525;--muted:#666;--bg:#f2f3f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{height:82px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;box-shadow:0 2px 10px #00000010;position:sticky;top:0;z-index:3}
+.brand{display:flex;align-items:center;gap:12px;color:#1c2d80;font-size:clamp(20px,4vw,32px);font-weight:800}.brand-mark{font-size:30px}
+.menu-btn{border:1px solid #ddd;background:#fff;border-radius:12px;padding:8px 14px;font-size:27px;cursor:pointer}
+main{max-width:760px;margin:28px auto;padding:0 18px 40px}
+.welcome{background:linear-gradient(135deg,#202e88,#293b98);color:#fff;border-radius:28px;padding:34px 32px;box-shadow:0 12px 24px #202e8820;margin-bottom:28px;font-family:Georgia,serif}
+.greeting{font-size:clamp(23px,5vw,36px);line-height:1.5;letter-spacing:1px}.date-line{font-size:clamp(18px,3.5vw,26px);margin-top:6px;line-height:1.5}
+.card{background:#fff;border-radius:26px;padding:30px 34px;margin:26px 0;box-shadow:0 10px 25px #0000000c;border-left:9px solid var(--green)}
+.card.orange{border-left-color:var(--orange)}.card.blue{border-left-color:var(--navy)}
+.card h2{font-size:clamp(22px,4vw,30px);margin:0 0 26px}.balance{font-size:clamp(38px,8vw,58px);font-weight:800;color:var(--green);margin:0 0 12px}.muted{color:var(--muted);font-size:18px}
+button,.btn{background:var(--navy);color:white;border:0;border-radius:14px;padding:15px 22px;font-weight:700;font-size:17px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#17236c}.btn-light{background:#eef0ff;color:var(--navy)}.btn-light:hover{background:#dfe3ff}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.nav{display:none;background:#fff;border-radius:18px;padding:12px;margin:0 0 20px;box-shadow:0 8px 22px #0001}.nav.open{display:flex;flex-wrap:wrap;gap:8px}.nav button{font-size:14px;padding:11px 14px}
+.page{display:none}.page.active{display:block}
+.form-card{background:white;border-radius:22px;padding:26px;box-shadow:0 8px 24px #0000000c;margin:20px 0}
+label{display:block;font-weight:700;margin:14px 0 7px}input,select{width:100%;padding:14px;border:1px solid #ccd0dc;border-radius:11px;font-size:16px;background:#fff}
+.notice{background:#fff7df;border-left:5px solid #e5a000;padding:14px 16px;border-radius:10px;line-height:1.5;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #eee;font-size:14px}th{background:#f0f2fb;color:#26347e}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#fff1d6;color:#805600;font-size:12px;font-weight:700}.pill.success{background:#e6f5e9;color:#24753a}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{background:#f4f5fb;padding:16px;border-radius:14px}.stat strong{display:block;font-size:24px;color:var(--navy);margin-top:6px}
+footer{text-align:center;color:#777;font-size:13px;padding:10px 20px 30px}
+.auth-wrap{max-width:500px;margin:35px auto;padding:0 18px}.auth-brand{text-align:center;color:var(--navy);font-size:25px;font-weight:800;margin:25px}
+.small{font-size:13px;color:#777}.link{color:var(--navy);font-weight:700;cursor:pointer;text-decoration:underline}
+@media(max-width:520px){header{height:70px;padding:0 14px}.welcome{padding:25px 22px}.card{padding:24px 22px;margin:20px 0;border-left-width:7px}main{margin-top:20px}.stat-grid{grid-template-columns:1fr 1fr}th,td{font-size:12px;padding:10px 6px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="brand-mark">▥</span> Financial Assistance</div>
+  <button class="menu-btn" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+</header>
+
+<section id="auth" class="auth-wrap">
+  <div class="auth-brand">Financial Assistance</div>
+  <div class="form-card" id="loginBox">
+    <h2>Sign in to your account</h2>
+    <div class="notice">Demo only. Use the sample accounts below or register a new local demo account.</div>
+    <label>Email address</label><input id="loginEmail" type="email" placeholder="you@example.com">
+    <label>Password</label><input id="loginPassword" type="password" placeholder="Password">
+    <button style="width:100%;margin-top:20px" onclick="login()">Sign in</button>
+    <p class="small">New here? <span class="link" onclick="showAuth('register')">Create an account</span></p>
+    <p class="small">Demo user: user@demo.test / demo123</p>
+    <p class="small">Demo admin: admin@demo.test / admin123</p>
+  </div>
+  <div class="form-card" id="registerBox" style="display:none">
+    <h2>Create demo account</h2>
+    <label>Full name</label><input id="regName" placeholder="Your full name">
+    <label>Email address</label><input id="regEmail" type="email" placeholder="you@example.com">
+    <label>Password</label><input id="regPassword" type="password" placeholder="At least 6 characters">
+    <button style="width:100%;margin-top:20px" onclick="register()">Create account</button>
+    <p class="small">Already registered? <span class="link" onclick="showAuth('login')">Sign in</span></p>
+  </div>
+</section>
+
+<div id="app" style="display:none">
+<main>
+  <nav class="nav" id="nav">
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('withdraw')">Withdraw funds</button>
+    <button onclick="showPage('transactions')">Transactions</button>
+    <button onclick="showPage('profile')">My profile</button>
+    <button id="adminNav" onclick="showPage('admin')" style="display:none">Admin</button>
+    <button class="btn-light" onclick="logout()">Log out</button>
+  </nav>
+
+  <section id="dashboard" class="page active">
+    <div class="welcome">
+      <div class="greeting">Good Evening,<br><span id="welcomeName">Guest</span></div>
+      <div class="date-line" id="liveDate">Loading date and time…</div>
+    </div>
+    <div class="card">
+      <h2>▣ Your Account<br>Balance</h2>
+      <p class="balance" id="balanceAmount">$50,000.00</p>
+      <div class="muted">Available demo balance</div>
+    </div>
+    <div class="card orange">
+      <h2>▣ Withdraw Funds</h2>
+      <button onclick="showPage('withdraw')">Initiate Withdrawal</button>
+    </div>
+    <div class="card blue">
+      <h2>▤ Account Overview</h2>
+      <div class="stat-grid">
+        <div class="stat">Transactions<strong id="transactionCount">0</strong></div>
+        <div class="stat">Account status<strong>Active</strong></div>
+      </div>
+      <p style="margin-top:20px"><button class="btn-light" onclick="showPage('transactions')">View transaction history</button></p>
+    </div>
+  </section>
+
+  <section id="withdraw" class="page">
+    <div class="form-card">
+      <h2>Withdraw Funds</h2>
+      <p class="muted">Submit a simulated withdrawal request. No money will be transferred.</p>
+      <label>Amount (USD)</label><input id="withdrawAmount" type="number" min="1" step="0.01" placeholder="Enter amount">
+      <label>Payment method</label><select id="withdrawMethod"><option>Bank transfer (demo)</option><option>Mobile wallet (demo)</option></select>
+      <label>Destination / reference (optional)</label><input id="withdrawDestination" placeholder="Demo reference only">
+      <button style="margin-top:20px" onclick="requestWithdrawal()">Submit demo request</button>
+      <div id="withdrawMessage"></div>
+    </div>
+  </section>
+
+  <section id="transactions" class="page">
+    <div class="form-card">
+      <h2>Transaction History</h2>
+      <p class="muted">Demo activity stored in this browser.</p>
+      <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="profile" class="page">
+    <div class="form-card">
+      <h2>My Profile</h2>
+      <label>Full name</label><input id="profileName">
+      <label>Email address</label><input id="profileEmail" disabled>
+      <label>Account type</label><input id="profileRole" disabled>
+      <button style="margin-top:20px" onclick="saveProfile()">Save profile</button>
+      <div id="profileMessage"></div>
+    </div>
+  </section>
+
+  <section id="admin" class="page">
+    <div class="form-card">
+      <h2>Administrator Dashboard</h2>
+      <div class="notice">Demo administration only. Data is stored in each visitor's browser and is not shared with other users.</div>
+      <div class="stat-grid">
+        <div class="stat">Registered accounts<strong id="adminUsers">0</strong></div>
+        <div class="stat">Withdrawal requests<strong id="adminWithdrawals">0</strong></div>
+      </div>
+      <h3 style="margin-top:25px">Withdrawal requests on this browser</h3>
+      <div style="overflow-x:auto"><table><thead><tr><th>Account</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminRows"></tbody></table></div>
+    </div>
+  </section>
+</main>
+</div>
+<footer>Financial Assistance Demo Dashboard · Sample data only · Not a bank or payment service</footer>
+
+<script>
+const STORAGE_KEY = "fa_demo_users_v1";
+const SESSION_KEY = "fa_demo_session_v1";
+function getUsers(){ return JSON.parse(localStorage.getItem(STORAGE_KEY)||"null") || seedUsers(); }
+function saveUsers(users){localStorage.setItem(STORAGE_KEY,JSON.stringify(users));}
+function seedUsers(){
+  const users=[
+    {id:"u1",name:"Demo Customer",email:"user@demo.test",password:"demo123",role:"user",balance:50000,transactions:[
+      {date:new Date().toISOString(),type:"Demo credit",amount:50000,status:"Completed"}],withdrawals:[]},
+    {id:"a1",name:"Demo Administrator",email:"admin@demo.test",password:"admin123",role:"admin",balance:0,transactions:[],withdrawals:[]}
+  ];saveUsers(users);return users;
+}
+let currentEmail=localStorage.getItem(SESSION_KEY)||null;
+function currentUser(){return getUsers().find(u=>u.email===currentEmail)||null;}
+function showAuth(which){document.getElementById("loginBox").style.display=which==="login"?"block":"none";document.getElementById("registerBox").style.display=which==="register"?"block":"none";}
+function login(){
+  const email=document.getElementById("loginEmail").value.trim().toLowerCase(), pass=document.getElementById("loginPassword").value;
+  const user=getUsers().find(u=>u.email===email&&u.password===pass);
+  if(!user){alert("Email or password is incorrect.");return;}
+  currentEmail=user.email;localStorage.setItem(SESSION_KEY,currentEmail);renderApp();
+}
+function register(){
+  const name=document.getElementById("regName").value.trim(),email=document.getElementById("regEmail").value.trim().toLowerCase(),password=document.getElementById("regPassword").value;
+  if(!name||!email||password.length<6){alert("Enter your name, a valid email and a password of at least 6 characters.");return;}
+  const users=getUsers();if(users.some(u=>u.email===email)){alert("That email is already registered.");return;}
+  users.push({id:"u"+Date.now(),name,email,password,role:"user",balance:1000,transactions:[],withdrawals:[]});
+  saveUsers(users);currentEmail=email;localStorage.setItem(SESSION_KEY,email);renderApp();
+}
+function logout(){currentEmail=null;localStorage.removeItem(SESSION_KEY);document.getElementById("app").style.display="none";document.getElementById("auth").style.display="block";showAuth("login");}
+function renderApp(){
+  const u=currentUser();if(!u){logout();return;}
+  document.getElementById("auth").style.display="none";document.getElementById("app").style.display="block";
+  document.getElementById("welcomeName").textContent=u.name;
+  document.getElementById("balanceAmount").textContent=money(u.balance);
+  document.getElementById("transactionCount").textContent=u.transactions.length;
+  document.getElementById("profileName").value=u.name;document.getElementById("profileEmail").value=u.email;document.getElementById("profileRole").value=u.role;
+  document.getElementById("adminNav").style.display=u.role==="admin"?"inline-block":"none";
+  renderTransactions();renderAdmin();updateDate();
+}
+function money(n){return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function updateDate(){const el=document.getElementById("liveDate");if(el){el.textContent=new Date().toLocaleString("en-US",{weekday:"long",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",second:"2-digit"});}}
+setInterval(updateDate,1000);
+function toggleMenu(){document.getElementById("nav").classList.toggle("open");}
+function showPage(id){
+  if(id==="admin"&&currentUser()?.role!=="admin"){alert("Admin access only.");return;}
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");
+  document.getElementById("nav").classList.remove("open");if(id==="admin")renderAdmin();
+}
+function requestWithdrawal(){
+  const amount=Number(document.getElementById("withdrawAmount").value),u=currentUser();
+  if(!Number.isFinite(amount)||amount<=0){alert("Enter a valid amount.");return;}
+  if(amount>u.balance){alert("Amount exceeds your demo balance.");return;}
+  const users=getUsers(),user=users.find(x=>x.email===u.email);
+  user.balance-=amount;
+  user.withdrawals.push({id:"w"+Date.now(),date:new Date().toISOString(),amount,method:document.getElementById("withdrawMethod").value,destination:document.getElementById("withdrawDestination").value,status:"Pending"});
+  user.transactions.unshift({date:new Date().toISOString(),type:"Withdrawal request",amount:-amount,status:"Pending"});
+  saveUsers(users);document.getElementById("withdrawMessage").innerHTML='<p class="notice">Demo withdrawal request submitted. No payment has been made.</p>';
+  document.getElementById("withdrawAmount").value="";renderApp();
+}
+function renderTransactions(){
+  const u=currentUser(),rows=document.getElementById("transactionRows");
+  rows.innerHTML=u.transactions.length?u.transactions.map(t=>`<tr><td>${new Date(t.date).toLocaleDateString()}</td><td>${escapeHTML(t.type)}</td><td>${money(t.amount)}</td><td><span class="pill ${t.status==="Completed"?"success":""}">${escapeHTML(t.status)}</span></td></tr>`).join(""):'<tr><td colspan="4">No transactions yet.</td></tr>';
+}
+function saveProfile(){
+  const users=getUsers(),u=users.find(x=>x.email===currentEmail),name=document.getElementById("profileName").value.trim();
+  if(!name){alert("Name cannot be empty.");return;}u.name=name;saveUsers(users);document.getElementById("profileMessage").innerHTML='<p class="notice">Profile saved on this browser.</p>';renderApp();
+}
+function renderAdmin(){
+  const users=getUsers(),requests=users.flatMap(u=>(u.withdrawals||[]).map(w=>({...w,email:u.email})));
+  document.getElementById("adminUsers").textContent=users.filter(u=>u.role==="user").length;
+  document.getElementById("adminWithdrawals").textContent=requests.length;
+  document.getElementById("adminRows").innerHTML=requests.length?requests.map(w=>`<tr><td>${escapeHTML(w.email)}</td><td>${money(w.amount)}</td><td><span class="pill">${escapeHTML(w.status)}</span></td><td><button style="font-size:12px;padding:8px 10px" onclick="markReviewed('${w.id}')">Mark reviewed</button></td></tr>`).join(""):'<tr><td colspan="4">No withdrawal requests yet.</td></tr>';
+}
+function markReviewed(id){
+  const users=getUsers();users.forEach(u=>(u.withdrawals||[]).forEach(w=>{if(w.id===id)w.status="Reviewed";}));
+  saveUsers(users);renderAdmin();
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+if(currentEmail&&getUsers().some(u=>u.email===currentEmail))renderApp();else{currentEmail=null;localStorage.removeItem(SESSION_KEY);}
+</script>
+</body>
+</html>
